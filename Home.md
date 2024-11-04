@@ -33,6 +33,7 @@ ByteStash can be configured to your liking all via the settings menu located in 
   - When the number of categories exceeds the screen size limit, they are normally truncated with a "Show all" button, this setting will automatically show all by default
 - Show Line Numbers
   - Should line numbers be displayed in code previews / the code editor?
+  - Does not work with Markdown, since this is rendered independently
 
 ### Environment Variables
 ByteStash has a few configurable environment variables used for various things:-

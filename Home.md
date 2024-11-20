@@ -1,6 +1,9 @@
 Welcome to the ByteStash wiki!
 
 ## FAQ
+### Single Sign-on
+See [Single Sign-on Setup](https://github.com/jordan-dalby/ByteStash/wiki/Single-Sign%E2%80%90on-Setup)
+
 ### Sorting & Filtering Options
 ByteStash offers a bunch of nice-to-have filtering options, all options can be mix and matched, to really narrow things down:-
 - Filter by Search

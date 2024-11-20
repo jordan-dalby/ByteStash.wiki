@@ -40,12 +40,15 @@ ByteStash can be configured to your liking all via the settings menu located in 
 
 ### Environment Variables
 ByteStash has a few configurable environment variables used for various things:-
-- AUTH_USERNAME
-  - The username to use for authentication
-- AUTH_PASSWORD
-  - The password to use for authentication
-- JWT_SECRET
-  - The JWT secret to use for generating subsequent JWT tokens shared with the client
-- TOKEN_EXPIRY
-  - The amount of time a token given to a client is valid for
-  - e.g. 2 days, 10h, 7d, 1m, 60s
+- `BASE_PATH`
+  - Use if you want a base path, e.g. enter /bytestash for a base path that points to my.domain/bytestash, leave blank in most cases
+- `JWT_SECRET_FILE`
+  - For use with Docker secrets, if you don't know what that is use the below option instead
+- `JWT_SECRET`
+  - Your JWT secret, generate your own and replace the value
+- `ALLOW_NEW_ACCOUNTS`
+  - `true` or `false`
+  - Is this bytestash instance open to new accounts?
+- `DEBUG`
+  - `true` or `false`
+  - In most cases leave as `false`, it's useful for debugging issues

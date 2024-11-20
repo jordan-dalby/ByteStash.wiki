@@ -1,4 +1,3 @@
-# Single Sign-on
 Setting up single sign-on is a fairly straight-forward process, in this example I'll be using Authentik, but it's definitely possible to use other providers if you know how to set them up. If you wish to contribute instructions for other providers, feel free.
 
 ## Authentik Side

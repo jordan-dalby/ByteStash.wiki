@@ -1,4 +1,4 @@
 Welcome to the ByteStash wiki!
 
-- FAQ
-- Single Sign-on
+- [FAQ](https://github.com/jordan-dalby/ByteStash/wiki/FAQ)
+- [Single Sign-on](https://github.com/jordan-dalby/ByteStash/wiki/Single-Sign%E2%80%90on-Setup)

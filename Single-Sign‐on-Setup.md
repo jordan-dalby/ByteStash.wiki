@@ -18,7 +18,7 @@ We need to set ByteStash up as an application, I'll be using Authentik for this,
 
 ![image](https://github.com/user-attachments/assets/08a8302f-8af9-49b7-8fb6-c4da47032328)
 
-5. In the "Redirect URIs/Origins" field, enter `http://bytestash.mydomain.com/api/auth/oidc/callback`, replacing `bytestash.mydomain.com` with your actual domain name, do not include a forward slash at the end, it is very sensitive. If you run into any trouble, a good way to check the link is the examine the link on the failure page, the link will include a redirect_url that should match (with char replacements) what you have in the "Redirect URIs/Origins" field
+5. In the "Redirect URIs/Origins" field, enter `https://bytestash.mydomain.com/api/auth/oidc/callback`, replacing `https://bytestash.mydomain.com` with your actual domain name, do not include a forward slash at the end, make sure the protocol matches what your browser shows (http/https). If you run into any trouble, a good way to check the link is the examine the link on the failure page, the link will include a redirect_url that should match (with char replacements) what you have in the "Redirect URIs/Origins" field
 
 That should be it on the Authentik side!
 

@@ -52,3 +52,61 @@ Let's go through the settings:
   - Unless you really need to configure this, just leave it out (or blank)
 
 That should be it, restart ByteStash and login with your SSO provider.
+
+## Authelia
+
+Assumptions:
+ - Authelia is running on `https://authelia.DOMAIN.COM`
+ - Bytestash is running on `https://bytestash.DOMAIN.COM`
+ - You have Authelia configured and working with OIDC.
+ - The client ID of Bytestash is `bytestash`
+
+In the below change `DOMAIN.COM` to match your own domain.
+
+Firstly generate your client secret with
+
+```
+docker run --rm authelia/authelia:latest \
+    authelia crypto hash generate pbkdf2 \
+    --variant sha512 \
+    --random \
+    --random.length 72 \
+    --random.charset \
+    rfc3986
+```
+Which should generate an output as follows:
+```
+Random Password: xS3Ptwi_oegChWfMw3IP8YBHBj4Jqrl__TYgX5YkDPpj85NCz5g-flexHTMuEOimBRtnfIff
+Digest: $pbkdf2-sha512$310000$f7tw1h7FknGGc5BywsyI5A$wxQi7UpEpy/WOXLiTnu/9etVmWmWGDXgrvGilC0svbbMV/INpDQIeJj/of5r31X4ULl/xDxB5xLp3614jkfBmA
+```
+
+The `Random Password` should be used as the value for `OIDC_CLIENT_SECRET` in Bytestash which means our Bytestash environmental variables will be as follows:
+```yaml
+            - OIDC_ENABLED=true
+            - OIDC_DISPLAY_NAME=Authelia
+            - OIDC_ISSUER_URL=https://authelia.DOMAIN.COM
+            - OIDC_CLIENT_ID=bytestash
+            - OIDC_CLIENT_SECRET=xS3Ptwi_oegChWfMw3IP8YBHBj4Jqrl__TYgX5YkDPpj85NCz5g-flexHTMuEOimBRtnfIff
+            - OIDC_SCOPES="openid profile email groups"
+```
+
+In the OIDC setup in Authelia the `Digest` is used for the `client_secret`
+
+```yaml
+      - client_id: bytestash
+        client_name: Bytestash
+        client_secret: $pbkdf2-sha512$310000$f7tw1h7FknGGc5BywsyI5A$wxQi7UpEpy/WOXLiTnu/9etVmWmWGDXgrvGilC0svbbMV/INpDQIeJj/of5r31X4ULl/xDxB5xLp3614jkfBmA
+        public: false
+        authorization_policy: two_factor
+        consent_mode: explicit
+        scopes:
+          - openid
+          - groups
+          - email
+          - profile
+        redirect_uris:
+          - https://bytestash.DOMAIN.COM/api/auth/oidc/callback
+        token_endpoint_auth_method: 'client_secret_post'
+```
+
+Restart Authelia to pick up the new config and you should be able to use SSO with Bytestash

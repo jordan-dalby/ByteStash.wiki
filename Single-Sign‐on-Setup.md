@@ -1,6 +1,7 @@
-Setting up single sign-on is a fairly straight-forward process, in this example I'll be using Authentik, but it's definitely possible to use other providers if you know how to set them up. If you wish to contribute instructions for other providers, feel free.
+Setting up single sign-on is a fairly straight-forward process, see below for tailored setup instructions, if your OIDC provider isn't listed, see if you can follow a closely matched alternative and update the instructions with your provider once you figure it out!
 
-## Authentik Side
+<details>
+  <summary>Authentik</summary>
 We need to set ByteStash up as an application, I'll be using Authentik for this, but you can use any provider you like.
 1. Create a new application in Authentik, I prefer to use the Wizard as it does everything for you but you can do it manually if you prefer
 
@@ -21,39 +22,10 @@ We need to set ByteStash up as an application, I'll be using Authentik for this,
 5. In the "Redirect URIs/Origins" field, enter `https://bytestash.mydomain.com/api/auth/oidc/callback`, replacing `https://bytestash.mydomain.com` with your actual domain name, do not include a forward slash at the end, make sure the protocol matches what your browser shows (http/https). If you run into any trouble, a good way to check the link is the examine the link on the failure page, the link will include a redirect_url that should match (with char replacements) what you have in the "Redirect URIs/Origins" field
 
 That should be it on the Authentik side!
+</details>
 
-## ByteStash Side
-ByteStash will do most of the heavy lifting, you just have to provide it with some details as environment variables:
-```
-- OIDC_ENABLED=true
-- OIDC_DISPLAY_NAME=
-- OIDC_ISSUER_URL=
-- OIDC_CLIENT_ID=
-- OIDC_CLIENT_SECRET=
-- OIDC_SCOPES=
-```
-Let's go through the settings:
-
-- `OIDC_ENABLED`
-  - `true` or `false`
-  - Fairly obvious, whether to use SSO or not
-- `OIDC_DISPLAY_NAME`
-  - e.g. `Authentik`, `Authelia`
-  - Optional, will replace the Login page text "Sign in with XYZ", defaults to "Single Sign-on"
-- `OIDC_ISSUER_URL`
-  - An SSL enabled link to your authenticator
-  - Where are the SSO details coming from? e.g. https://authentik.mydomain.com/application/o/bytestash/ for authentik
-- `OIDC_CLIENT_ID`
-  - The Client ID as defined when setting up the application in Authentik (or other), see above
-- `OIDC_CLIENT_SECRET`
-  - The Client Secret as defined when setting up the application in Authentik (or other), see above
-- `OIDC_SCOPES`
-  - Defaults to `openid profile email`
-  - Unless you really need to configure this, just leave it out (or blank)
-
-That should be it, restart ByteStash and login with your SSO provider.
-
-## Authelia
+<details>
+  <summary>Authelia</summary>
 
 Assumptions:
  - Authelia is running on `https://authelia.DOMAIN.COM`
@@ -110,3 +82,35 @@ In the OIDC setup in Authelia the `Digest` is used for the `client_secret`
 ```
 
 Restart Authelia to pick up the new config and you should be able to use SSO with Bytestash
+</details>
+
+## ByteStash Side
+ByteStash will do most of the heavy lifting, you just have to provide it with some details as environment variables:
+```
+- OIDC_ENABLED=true
+- OIDC_DISPLAY_NAME=
+- OIDC_ISSUER_URL=
+- OIDC_CLIENT_ID=
+- OIDC_CLIENT_SECRET=
+- OIDC_SCOPES=
+```
+Let's go through the settings:
+
+- `OIDC_ENABLED`
+  - `true` or `false`
+  - Fairly obvious, whether to use SSO or not
+- `OIDC_DISPLAY_NAME`
+  - e.g. `Authentik`, `Authelia`
+  - Optional, will replace the Login page text "Sign in with XYZ", defaults to "Single Sign-on"
+- `OIDC_ISSUER_URL`
+  - An SSL enabled link to your authenticator
+  - Where are the SSO details coming from? e.g. https://authentik.mydomain.com/application/o/bytestash/ for authentik
+- `OIDC_CLIENT_ID`
+  - The Client ID as defined when setting up the application in Authentik (or other), see above
+- `OIDC_CLIENT_SECRET`
+  - The Client Secret as defined when setting up the application in Authentik (or other), see above
+- `OIDC_SCOPES`
+  - Defaults to `openid profile email`
+  - Unless you really need to configure this, just leave it out (or blank)
+
+That should be it, restart ByteStash and login with your SSO provider.

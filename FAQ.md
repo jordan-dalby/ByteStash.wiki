@@ -47,3 +47,7 @@ ByteStash has a few configurable environment variables used for various things:-
 - `DEBUG`
   - `true` or `false`
   - In most cases leave as `false`, it's useful for debugging issues
+- `DISABLE_ACCOUNTS`
+  - `true` or `false`
+  - Totally disable user accounts, any existing accounts will persist so you can switch back at any time
+  - Acts as one user, you will be automatically authenticated as that user bypassing the login / registration screen

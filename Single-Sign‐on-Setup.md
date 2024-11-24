@@ -84,6 +84,32 @@ In the OIDC setup in Authelia the `Digest` is used for the `client_secret`
 Restart Authelia to pick up the new config and you should be able to use SSO with Bytestash
 </details>
 
+<details>
+  <summary>Keycloak</summary>
+We need to create/configure a new client in Keycloak for bytestash
+1. Create a new client by selecting clients ont he side bar, then "Create Client", from there give the client a ID (I'm using bytestash) and if you want a name and description, then click next.
+
+![create client](https://github.com/user-attachments/assets/8cba803d-53f9-447c-93ea-7854b273d3da)
+
+2. Here you need to enable "Client authentication", everythign else can stay default (if you want to control acces to bytestash based on custom policies you will need to enable Authorization)
+
+![config client](https://github.com/user-attachments/assets/7b402d15-4344-455d-945a-bb7376baebff)
+
+3. Now set up the Root, Home, and redirect URIs. usually root and home are the same but adjust for your environment. Redirect URI needs to support /api/auth/oidc/callback, you can define it explicitly or use wildcards. Click Save
+
+![config client 2](https://github.com/user-attachments/assets/31794965-d993-499e-98e6-c6019ce6b73e)
+
+4. Open your newly created client and go to the credentials tab, copy your client secret as you will need this for the bytestash config
+
+![create client4](https://github.com/user-attachments/assets/4f9904fe-04ee-421d-87b9-baca0b7f7765)
+
+5. Finally you will need the issuer URL for your keycloak realm, you can find it by going to realm settings and following the OpenID Endpoint Configuration link at the bottom of the page
+
+![create client5](https://github.com/user-attachments/assets/6782a71e-bc37-4062-b2b6-77d7180ac1a2)
+
+That should have you setup in Keycloak, just get the Bytestash side sorted and you will be good to go!
+</details>
+
 ## ByteStash Side
 ByteStash will do most of the heavy lifting, you just have to provide it with some details as environment variables:
 ```

@@ -51,3 +51,7 @@ ByteStash has a few configurable environment variables used for various things:-
   - `true` or `false`
   - Totally disable user accounts, any existing accounts will persist so you can switch back at any time
   - Acts as one user, you will be automatically authenticated as that user bypassing the login / registration screen
+- `DISABLE_INTERNAL_ACCOUNTS`
+  - `true` or `false`
+  - Disable internal accounts, this includes existing accounts
+  - Useful if you only want SSO logins

@@ -33,7 +33,7 @@ helm -n ns upgrade my-release bytestash/bytestash
 
 ```
 
-To configure the Helm chart deployment, the configurable parameters can be found in `values.yaml` values file. Those parameters can be set via `--set` flag during installation or configured by editing the `values.yaml` directly. An example configuration can be found at [example](./.example.yaml)
+To configure the Helm chart deployment, the configurable parameters can be found in `values.yaml` values file. Those parameters can be set via `--set` flag during installation or configured by editing the `values.yaml` directly.
 
 To uninstall/delete the `my-release` deployment, run command:
 

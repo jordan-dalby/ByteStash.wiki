@@ -55,3 +55,5 @@ ByteStash has a few configurable environment variables used for various things:-
   - `true` or `false`
   - Disable internal accounts, this includes existing accounts
   - Useful if you only want SSO logins
+- `ADMIN_USERNAMES`
+  - The usernames of the admins of this instance, admins can access the Admin Panel to manage the instance
